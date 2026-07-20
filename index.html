@@ -20,8 +20,9 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0 24px;
+    gap: 0 120px;
     max-width: 1000px;
+    margin: 0 auto;
   }
   .row {
     display: flex;
@@ -68,8 +69,14 @@
   button.play:hover {
     background: #3a3f45;
   }
-  @media (max-width: 700px) {
-    .grid { grid-template-columns: 1fr; }
+ @media (max-width: 700px) {
+    body {
+      padding: 1rem; /* Reduce el espacio exterior en celulares */
+    }
+    .grid { 
+      grid-template-columns: 1fr; /* Cambia a una sola columna */
+      gap: 0; /* Elimina la separación lateral que ya no se necesita */
+    }
   }
 </style>
 </head>
