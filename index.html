@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gas Station vs Charging Station - Vocabulario</title>
+<style>
+  body {
+    background: #14171a;
+    color: #e8e8e6;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 2rem;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+    color: #f2b544;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 24px;
+    max-width: 1000px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #2a2e33;
+  }
+  .en-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .en {
+    font-size: 14px;
+    display: block;
+  }
+  .phon {
+    font-size: 11px;
+    color: #f2b544;
+    font-style: italic;
+    display: block;
+  }
+  .es {
+    font-size: 14px;
+    color: #9aa0a6;
+    flex: 1;
+    min-width: 0;
+  }
+  button.play {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #2a2e33;
+    color: #f2b544;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  button.play:hover {
+    background: #3a3f45;
+  }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Gas Station vs Charging Station — Vocabulario (EN / ES)</h1>
+<div class="grid" id="grid"></div>
+
+<script>
+const data = [
+["to assist","asistir","asíst"],["to charge","cargar","chárch"],["to chat","chatear","chat"],
+["to check","revisar","chek"],["to drive","conducir","dráiv"],["to fill up","llenar","fil ap"],
+["to insert","insertar","insért"],["to monitor","monitorear","mónitor"],["to park","estacionar","park"],
+["to pay","pagar","péi"],["to plug in","enchufar","plag in"],["to provide","proporcionar","prováid"],
+["to refuel","repostar","rifíuel"],["to unplug","desenchufar","anplág"],["to wait","esperar","uéit"],
+["battery pack","batería","báteri pak"],["cable","cable","kéibol"],["charging station","estación de carga","chárching stéishon"],
+["connector","conector","konéktor"],["convenience store","tienda de conveniencia","konvíniens stor"],["customer / driver","cliente / conductor","kástomer / dráiver"],
+["dashboard","tablero","dáshbord"],["electric vehicle (EV)","vehículo eléctrico","iléktrik víjikol"],["EV charger","cargador de VE","i-vi chárcher"],
+["fuel dispenser","surtidor de combustible","fiúel dispénser"],["gas station","gasolinera","gas stéishon"],["gasoline","gasolina","gásolin"],
+["hose","manguera","jóus"],["license plate","placa","láisens pléit"],["nozzle","boquilla","násol"],
+["safety cone","cono de seguridad","séifti kóun"],["signage","señalización","sáignech"],["solar panel","panel solar","sóular pánel"],
+["station attendant","encargado de la estación","stéishon aténdant"],["bright","brillante","bráit"],["eco-friendly","ecológico","íko-fréndli"],
+["efficient","eficiente","ifíshent"],["fast","rápido","fast"],["modern","moderno","módern"],
+["organized","organizado","órganaisd"],["patient","paciente","péishent"],["reliable","confiable","riláiabol"],
+["slowly","lentamente","slóuli"],["sustainable","sostenible","sastéinabol"],["urban","urbano","érban"]
+];
+
+const cols = 3, rows = 15;
+const grid = document.getElementById('grid');
+
+for (let c = 0; c < cols; c++) {
+  const col = document.createElement('div');
+  for (let r = 0; r < rows; r++) {
+    const [en, es, phon] = data[c * rows + r];
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `
+      <button class="play" aria-label="Escuchar ${en}" data-word="${en}">&#128266;</button>
+      <span class="en-wrap">
+        <span class="en">${en}</span>
+        <span class="phon">${phon}</span>
+      </span>
+      <span class="es">${es}</span>
+    `;
+    col.appendChild(row);
+  }
+  grid.appendChild(col);
+}
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-word]');
+  if (!btn) return;
+  const utter = new SpeechSynthesisUtterance(btn.dataset.word);
+  utter.lang = 'en-US';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+});
+</script>
+
+</body>
+</html>
